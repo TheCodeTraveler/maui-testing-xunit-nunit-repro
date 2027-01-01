@@ -18,7 +18,7 @@ Needs: macOS, Xcode 27.2, and .NET SDK 11.0.100 with workload set 11.0.100.1 (bo
 
 ## The changes by hand
 
-Each project started as the output of `dotnet new mauitest` (first commit). The second commit keeps iOS and Mac Catalyst and pins .NET MAUI Controls 11.0.20. Then one commit per framework shows every change:
+Each project started as the output of `dotnet new mauitest` (first commit). The second commit keeps iOS and Mac Catalyst and pins .NET MAUI Controls 11.0.20, because the template's `$(MauiVersion)` (11.0.0 with this workload set) is older than Microsoft.Maui.Testing needs. Then one commit per framework shows every change:
 
 - **xUnit v3:** commit "XUnitSample: set up xUnit v3 by hand"
   - `xunit.v3.core.mtp-v2` with `ExcludeAssets="build;buildTransitive"`, and `xunit.v3.assert`
