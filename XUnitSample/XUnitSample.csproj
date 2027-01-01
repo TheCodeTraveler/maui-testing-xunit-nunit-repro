@@ -8,7 +8,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RootNamespace>XUnitSample</RootNamespace>
-    <EnableMSTestRunner>true</EnableMSTestRunner>
+    <IsTestingPlatformApplication>true</IsTestingPlatformApplication>
+    <GenerateTestingPlatformEntryPoint>false</GenerateTestingPlatformEntryPoint>
+    <RunWithOpen>false</RunWithOpen>
     <ApplicationTitle>XUnitSample</ApplicationTitle>
     <ApplicationId>com.companyname.xunitsample</ApplicationId>
     <ApplicationVersion>1</ApplicationVersion>
@@ -20,12 +22,12 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.20" />
     <PackageReference Include="Microsoft.Maui.Testing" Version="0.1.0-preview.19.26623.4" />
-    <PackageReference Include="MSTest.TestAdapter" Version="4.3.2" />
-    <PackageReference Include="MSTest.TestFramework" Version="4.3.2" />
+    <PackageReference Include="xunit.v3.core.mtp-v2" Version="4.0.4" ExcludeAssets="build;buildTransitive" />
+    <PackageReference Include="xunit.v3.assert" Version="4.0.4" />
   </ItemGroup>
 
   <ItemGroup>
-    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+    <Using Include="Xunit" />
   </ItemGroup>
 
 </Project>
