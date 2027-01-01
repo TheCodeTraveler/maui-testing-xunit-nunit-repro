@@ -1,0 +1,79 @@
+# Green only while everything in README.md holds: MSTest works as the template makes it, xUnit and NUnit work with
+# the changes by hand, and each of those changes is still needed.
+name: repro
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  run:
+    name: ${{ matrix.group }} (${{ matrix.platform }})
+    runs-on: xcode-27
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [ios, maccatalyst]
+        group: [control, by-hand, without-the-changes]
+        include:
+          - group: control
+            cases: mstest
+          - group: by-hand
+            cases: xunit nunit
+          - group: without-the-changes
+            cases: xunit-plain-reference xunit-no-console-input nunit-readme-versions nunit-newest-adapter
+          - group: without-the-changes
+            platform: maccatalyst
+            # Only a Mac Catalyst app can be started through `open`.
+            cases: xunit-plain-reference xunit-no-console-input nunit-readme-versions nunit-newest-adapter nunit-run-with-open
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 5
+        with:
+          persist-credentials: false
+      - name: Select Xcode 27.2
+        timeout-minutes: 1
+        run: sudo xcode-select -s /Applications/Xcode_27.2.app
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        timeout-minutes: 10
+        with:
+          global-json-file: global.json
+      - name: Install the workload set that global.json names
+        timeout-minutes: 20
+        run: dotnet workload install maui
+      - name: Start a new simulator
+        if: matrix.platform == 'ios'
+        timeout-minutes: 15
+        run: |
+          # Without a runtime, simctl takes the newest one that this iPhone supports.
+          udid=$(xcrun simctl create repro 'iPhone 17')
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid"
+          echo "DEVICE=$udid" >> "$GITHUB_ENV"
+      - name: Run the cases
+        timeout-minutes: 60
+        env:
+          CASES: ${{ matrix.cases }}
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          result=0
+          for case_name in $CASES; do
+            ./check.sh "$PLATFORM" "$case_name" || result=1
+          done
+          exit $result
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        timeout-minutes: 10
+        with:
+          name: ${{ matrix.group }}-${{ matrix.platform }}
+          path: artifacts/*/dotnet-test.log
+          if-no-files-found: warn
