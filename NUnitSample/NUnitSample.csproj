@@ -8,7 +8,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RootNamespace>NUnitSample</RootNamespace>
-    <EnableMSTestRunner>true</EnableMSTestRunner>
+    <EnableNUnitRunner>true</EnableNUnitRunner>
+    <GenerateTestingPlatformEntryPoint>false</GenerateTestingPlatformEntryPoint>
+    <RunWithOpen>false</RunWithOpen>
     <ApplicationTitle>NUnitSample</ApplicationTitle>
     <ApplicationId>com.companyname.nunitsample</ApplicationId>
     <ApplicationVersion>1</ApplicationVersion>
@@ -20,12 +22,13 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.20" />
     <PackageReference Include="Microsoft.Maui.Testing" Version="0.1.0-preview.19.26623.4" />
-    <PackageReference Include="MSTest.TestAdapter" Version="4.3.2" />
-    <PackageReference Include="MSTest.TestFramework" Version="4.3.2" />
+    <PackageReference Include="NUnit" Version="5.1.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="5.2.0" />
+    <PackageReference Include="Microsoft.Testing.Extensions.VSTestBridge" Version="2.3.2" />
   </ItemGroup>
 
   <ItemGroup>
-    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+    <Using Include="NUnit.Framework" />
   </ItemGroup>
 
 </Project>

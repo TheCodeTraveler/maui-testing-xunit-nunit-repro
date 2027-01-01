@@ -1,4 +1,5 @@
 using Microsoft.Maui.Testing;
+using NUnit.VisualStudio.TestAdapter.TestingPlatformAdapter;
 
 namespace NUnitSample;
 
@@ -9,7 +10,7 @@ public static class MauiProgram
         var builder = MauiTestApp.CreateBuilder();
 
         builder.ConfigureTestApplication(testApplication =>
-            testApplication.AddMSTest(() => [typeof(MauiProgram).Assembly]));
+            testApplication.AddNUnit(() => [typeof(MauiProgram).Assembly]));
 
         return builder.Build();
     }
