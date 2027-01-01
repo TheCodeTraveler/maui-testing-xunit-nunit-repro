@@ -53,4 +53,4 @@ The workflow runs all of this on iOS and Mac Catalyst. It is green only while ev
 
 Android, Windows, Release builds, trimming and NativeAOT. In a separate trial, neither framework ran a test on Android.
 
-Issue: (link follows)
+Issue: https://github.com/dotnet/maui-labs/issues/1137
