@@ -66,9 +66,19 @@ else
 fi
 
 log="$out/dotnet-test.log"
-(cd "$dir" && dotnet test "${arguments[@]}" ${properties[@]+"${properties[@]}"}) > "$log" 2>&1
-code=$?
-cat "$log"
+run_tests() {
+  (cd "$dir" && dotnet test "${arguments[@]}" ${properties[@]+"${properties[@]}"}) > "$log" 2>&1
+  code=$?
+  cat "$log"
+}
+run_tests
+# Seen on a GitHub runner: Apple's device service is slow to start, and the app is never launched.
+if grep -q 'Timed out waiting for CoreDeviceService' "$log"; then
+  echo "CoreDeviceService timed out. Running $case_name once more."
+  run_tests
+fi
+# On a GitHub runner the SDK colors its output, and the codes would hide words from the checks.
+LC_ALL=C sed $'s/\033\\[[0-9;]*m//g' "$log" > "$log.plain" && mv "$log.plain" "$log"
 # An app that `open` started is still running: stop only the one that this case built.
 case $case_name in *-run-with-open) pkill -f "$dir/bin/" || true ;; esac
 

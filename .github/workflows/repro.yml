@@ -58,6 +58,8 @@ jobs:
           udid=$(xcrun simctl create repro 'iPhone 17')
           xcrun simctl boot "$udid"
           xcrun simctl bootstatus "$udid"
+          # The first call starts Apple's device service, which can take minutes on a new runner.
+          xcrun devicectl list devices || true
           echo "DEVICE=$udid" >> "$GITHUB_ENV"
       - name: Run the cases
         timeout-minutes: 60

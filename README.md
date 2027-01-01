@@ -51,6 +51,6 @@ The workflow runs all of this on iOS and Mac Catalyst. It is green only while ev
 
 ## Not covered
 
-Android, Windows, Release builds, trimming and NativeAOT.
+Android, Windows, Release builds, trimming and NativeAOT. In a separate trial, neither framework ran a test on Android.
 
 Issue: (link follows)
