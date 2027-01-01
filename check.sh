@@ -41,6 +41,12 @@ case $case_name in
     dir=$(project NUnitSample)
     edit 's/Include="NUnit3TestAdapter" Version="[^"]*"/Include="NUnit3TestAdapter" Version="6.4.0"/' "$dir/NUnitSample.csproj"
     edit '/Include="Microsoft.Testing.Extensions.VSTestBridge"/d' "$dir/NUnitSample.csproj" ;;
+  nunit-no-bridge-version)
+    dir=$(project NUnitSample)
+    edit '/Include="Microsoft.Testing.Extensions.VSTestBridge"/d' "$dir/NUnitSample.csproj" ;;
+  xunit-run-with-open)
+    dir=$(project XUnitSample)
+    properties=(-p:RunWithOpen=true) ;;
   nunit-run-with-open)
     dir=$(project NUnitSample)
     properties=(-p:RunWithOpen=true) ;;
@@ -64,7 +70,7 @@ log="$out/dotnet-test.log"
 code=$?
 cat "$log"
 # An app that `open` started is still running: stop only the one that this case built.
-if [ "$case_name" = nunit-run-with-open ]; then pkill -f "$dir/bin/" || true; fi
+case $case_name in *-run-with-open) pkill -f "$dir/bin/" || true ;; esac
 
 has() { grep -Eq "$1" "$log"; }
 fail() { echo "FAILED: $case_name on $platform, exit code $code: $1"; exit 1; }
@@ -77,7 +83,7 @@ case $case_name in
       || fail "expected 4 tests, 3 passed and 1 failed on purpose" ;;
   xunit-plain-reference)
     [ $code -ne 0 ] && has 'must build an app host' || fail "expected the build to ask for an app host" ;;
-  xunit-no-console-input|nunit-run-with-open)
+  xunit-no-console-input|nunit-no-bridge-version|xunit-run-with-open|nunit-run-with-open)
     [ $code -ne 0 ] && has '^ *total: 0$' || fail "expected no test to run" ;;
   nunit-readme-versions|nunit-newest-adapter)
     [ $code -ne 0 ] && has '^ *total: 0$' || fail "expected no test to run"

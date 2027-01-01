@@ -30,11 +30,11 @@ jobs:
           - group: by-hand
             cases: xunit nunit
           - group: without-the-changes
-            cases: xunit-plain-reference xunit-no-console-input nunit-readme-versions nunit-newest-adapter
+            cases: xunit-plain-reference xunit-no-console-input nunit-readme-versions nunit-newest-adapter nunit-no-bridge-version
           - group: without-the-changes
             platform: maccatalyst
             # Only a Mac Catalyst app can be started through `open`.
-            cases: xunit-plain-reference xunit-no-console-input nunit-readme-versions nunit-newest-adapter nunit-run-with-open
+            cases: xunit-plain-reference xunit-no-console-input nunit-readme-versions nunit-newest-adapter nunit-no-bridge-version xunit-run-with-open nunit-run-with-open
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         timeout-minutes: 5

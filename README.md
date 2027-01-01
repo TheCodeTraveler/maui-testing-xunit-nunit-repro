@@ -37,12 +37,15 @@ Each project started as the output of `dotnet new mauitest` (first commit). The 
 | Case | The one change | Result |
 | --- | --- | --- |
 | `xunit-plain-reference` | No `ExcludeAssets` | The build fails: "xUnit.net v3 test projects must build an app host" |
-| `xunit-no-console-input` | No `Console.SetIn` | No test runs. Mac Catalyst prints `PlatformNotSupportedException` from `Console.In` |
-| `nunit-readme-versions` | The package versions that the [README of Microsoft.Maui.Testing](https://github.com/dotnet/maui-labs/blob/ce18150fc248e0239d2ee69d23c368434549246f/src/Testing/README.md#L82-L100) names: NUnit 4.4.0, adapter 6.2.0 | No test runs. Mac Catalyst prints `PlatformNotSupportedException` from `Console.CancelKeyPress` |
+| `xunit-no-console-input` | No `Console.SetIn` | No test runs. `Console.In` throws `PlatformNotSupportedException` |
+| `nunit-readme-versions` | The package versions that the [README of Microsoft.Maui.Testing](https://github.com/dotnet/maui-labs/blob/ce18150fc248e0239d2ee69d23c368434549246f/src/Testing/README.md#L82-L100) names: NUnit 4.4.0, adapter 6.2.0 | No test runs. `Console.CancelKeyPress` throws `PlatformNotSupportedException` |
 | `nunit-newest-adapter` | Adapter 6.4.0, the newest release | The same |
-| `nunit-run-with-open` (Mac Catalyst) | `RunWithOpen` = `true` | No test is reported, and the app keeps running |
+| `nunit-no-bridge-version` | No `Microsoft.Testing.Extensions.VSTestBridge` 2.3.2 | No test runs. Adapter 5.2.0 brings version 1.9.0, which doesn't fit the Microsoft.Testing.Platform 2.3.2 that Microsoft.Maui.Testing brings (`TypeLoadException`) |
+| `xunit-run-with-open`, `nunit-run-with-open` (Mac Catalyst) | `RunWithOpen` = `true` | No test is reported. With NUnit, the app also keeps running |
 
-The NUnit adapter problem is known: [nunit/nunit3-vs-adapter#1549](https://github.com/nunit/nunit3-vs-adapter/issues/1549).
+On iOS, `dotnet test` doesn't print the exceptions. `dotnet run` does.
+
+The `Console.CancelKeyPress` problem is known: [nunit/nunit3-vs-adapter#1549](https://github.com/nunit/nunit3-vs-adapter/issues/1549).
 
 The workflow runs all of this on iOS and Mac Catalyst. It is green only while every case ends as written here.
 
