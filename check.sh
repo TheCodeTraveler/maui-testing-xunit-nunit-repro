@@ -93,11 +93,17 @@ case $case_name in
       || fail "expected 4 tests, 3 passed and 1 failed on purpose" ;;
   xunit-plain-reference)
     [ $code -ne 0 ] && has 'must build an app host' || fail "expected the build to ask for an app host" ;;
-  xunit-no-console-input|nunit-no-bridge-version|xunit-run-with-open|nunit-run-with-open)
+  xunit-run-with-open|nunit-run-with-open)
     [ $code -ne 0 ] && has '^ *total: 0$' || fail "expected no test to run" ;;
-  nunit-readme-versions|nunit-newest-adapter)
+  xunit-no-console-input)
     [ $code -ne 0 ] && has '^ *total: 0$' || fail "expected no test to run"
     # Only Mac Catalyst prints the app's exception.
+    [ "$platform" = ios ] || has 'System.Console.get_In' || fail "expected Console.In to throw" ;;
+  nunit-no-bridge-version)
+    [ $code -ne 0 ] && has '^ *total: 0$' || fail "expected no test to run"
+    [ "$platform" = ios ] || has 'TypeLoadException' || fail "expected a TypeLoadException" ;;
+  nunit-readme-versions|nunit-newest-adapter)
+    [ $code -ne 0 ] && has '^ *total: 0$' || fail "expected no test to run"
     [ "$platform" = ios ] || has 'System.Console.add_CancelKeyPress' || fail "expected Console.CancelKeyPress to throw" ;;
 esac
 echo "OK: $case_name on $platform ended as expected (exit code $code)"
